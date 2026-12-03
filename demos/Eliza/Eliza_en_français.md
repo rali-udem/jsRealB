@@ -19,6 +19,8 @@ Un des buts de l'article de Weizenbaum était de démontrer/démonter tous les d
 
 Eliza a été [reprogrammé maintes fois, et dans plusieurs langages de programmation](https://github.com/jeffshrager/elizagen.org/tree/master/Other_Elizas), souvent en utilisant des expressions régulières pour identifier et récupérer certaines parties de l'énoncé.  Notre but n'est pas de créer encore une autre version d'Eliza, mais plutôt d'illustrer certains aspects originaux de *jsRealB* .  Cet exercice nous a permis de corriger quelques erreurs dans *jsRealB* et nous a incité à ajouter un nouveau type de transformation de phrase, le *majestatif* pour permettre le vouvoiement.
 
+**[Discutez avec cette version française d'Eliza]([./index.html](http://rali.iro.umontreal.ca/JSrealB/current/demos/Eliza/index.html))**
+
 L'idée de ce développement nous est venue lorsque nous avons utilisé Eliza, en anglais, comme [exemple d'utilisation des expressions régulières en Swift](http://www.iro.umontreal.ca/~lapalme/RegexInSwift/index.html#eliza-like-chatbot). Pour ce faire, nous avons adapté la version JavaScript de Norbert Landsteiner (2005) qui reproduit le script de l'article de Weizenbaum ainsi que leur regroupement en une liste de mots-clés. Cette version est utilisable dans une page web, il y a même une version où Eliza répond avec un synthétiseur de parole.
 
 # Adaptation au français
@@ -358,6 +360,10 @@ séparer une phrase en mots en tenant compte des élisions et euphonies.
   - `runScript(...)` : affiche les réponses suite à une liste d'énoncés
   - `testAll(..)` : tests systématiques de toutes les questions possibles
   - `exemplesPapier(..)` : code des exemples de ce document
+- Version web adaptant [cette interface web à la chat](https://github.com/slice-code/chat-ui)
+  - index.html : interface à charger dans un nagivateur 
+  - chat-ui.js: code l'interface
+  - el.js : framework pour faciliter la manipulation du DOM
 
 ## Dialogue original de Weizenbaum
 

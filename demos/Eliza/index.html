@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- adapté de https://github.com/slice-code/chat-ui -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliza-fr</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .highlight { background-color: #fbbf24 !important; }
+        #output { white-space: pre-wrap; }
+        input[type=checkbox],input[type=radio]{accent-color:red}
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+    
+    <script type="module">
+      import './el.js';
+      import {elizaInitials, elizaQuits, elizaFinals, enKeys, 
+              select, choose, tokenizeFr,getTerminals, 
+              getKeyword, getQuestion} from "./eliza.js";
+      import ChatUI from './chat-ui.js';
+      
+      const params = el("div").
+          html(`
+        <fieldset style="display:inline-block">
+          <legend>Vous êtes</legend>
+          Homme:<input id="sexe-h"type="radio" value="homme" name="sexe" checked/>
+          Femme:<input id="sexe-f" type="radio" value="femme" name="sexe"/>
+        </fieldset>
+        Vouvoiement:<input id="tu-vous" type="checkbox" value="vouvoiement" checked/>
+      `)
+
+      function ask(fn,groups){
+          let user_gender=document.querySelector("#sexe-h").checked ? "m" : "f";
+          let use_majestic = document.querySelector("#tu-vous").checked;
+          return fn(groups,user_gender).typ({"maje":use_majestic}).realize()+"\n"
+      }
+      
+      // Custom color configuration - WhatsApp Theme
+      const chatConfig = {
+        type: 'full',                   // Chat type: 'full' or 'popup'
+        // Size configuration
+        full: {
+          width: '600px',               // Full mode width
+          height: '600px'               // Full mode height
+        },
+        popup: {
+          width: '350px',               // Popup mode width
+          height: '450px'               // Popup mode height
+        },
+        // Appearance configuration
+        background: '#ffffff',          // Background color
+        borderRadius: '12px',           // Border radius (use '0px' for no radius)
+        boxShadow: undefined,           // Custom box shadow (optional)
+        botName: 'Eliza-fr',            // Bot name displayed in header
+        botIcon: '🤖',                  // Bot icon (emoji or text)
+        // Color configuration
+        primaryColor: '#25D366',        // WhatsApp green (send button, focus)
+        secondaryColor: '#128C7E',      // Darker green (gradient)
+        userMessageColor: '#DCF8C6',    // Light green (user message bubble - solid color)
+        botAvatarColor1: '#00A884',     // Teal green (bot avatar)
+        botAvatarColor2: '#25D366',     // WhatsApp green (avatar gradient)
+        headerGradient1: '#075E54',     // Dark teal (header background)
+        headerGradient2: '#128C7E',     // Medium teal (header gradient)
+        // Chat callback configuration
+        onChat: async (message, onStream, sendQuickReply) => {
+          // ============================================
+          // EXAMPLE 1: Simple Response (No API)
+          // ============================================
+          // return repondre(message)
+          let userInput = message;
+          if (elizaQuits.includes(userInput.toLowerCase()))
+              return ask(choose(elizaFinals),[]);
+          let terminals = tokenizeFr(userInput).map(getTerminals);
+          const keyWord = getKeyword(terminals);  // trouver le bon mot-clé
+          if (keyWord==null){
+              return ask(select(enKeys["xnone"].pats[0]),[])
+          } else {
+              let use_majestic = document.querySelector("#tu-vous").checked;
+              let [questionFn,groups] = getQuestion(terminals,keyWord,use_majestic,false)
+              if (questionFn != null){
+                  return ask(questionFn,groups)
+              } else {
+                  return "*** pas de question trouvée..."+keyWord.key_en+"\n"
+              }
+          }
+        },
+        // Optional: Custom typing delay (ms)
+        typingDelay: 1000,
+        // Optional: Custom error message
+        retryMessage: "Je n'aurais jamais dû dire cela..."
+      };
+      
+      // Initialize the chat app with custom colors
+      // document.getElementById("patrons").appendChild(fs.get());
+      const chatApp = new ChatUI(chatConfig);
+      document.getElementById('app').appendChild(chatApp.getElement());
+      document.querySelector("#chat-app").firstElementChild.appendChild(params.get())
+      document.getElementById("subtitle").innerText=ask(choose(elizaInitials,[]))
+    </script>
+</body>
+
+</html>
