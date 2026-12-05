@@ -28,7 +28,7 @@ function makeOptions(opts){
 function $makeCell(Const,terminal,options){
     var exp=`${Const}("${terminal}")`+options;
     // console.log(exp);
-    return $("<td><b>"+eval(exp)+"</b><br/><code>"+exp+"</code></td>")
+    return $("<td><b>"+eval(exp).realize()+"</b><br/><code>"+exp+"</code></td>")
 }
 
 
@@ -46,7 +46,7 @@ function pronomsPersonnels($t,pro,opts,tnC){
         if (i==opts.length-1)$tr.addClass("last");
         const os=opts[i];
         const exp=`Pro("${pro}")`+os;
-        const citation=pro=="on"?"on":eval(exp);
+        const citation=pro=="on"?"on":eval(exp).realize();
         $tr.append($makeCell("Pro",pro,os))
         for (var j = 1; j < tnC.length; j++) {
             let x=tnC[j];
@@ -66,7 +66,7 @@ function flexionsGenreNombre($t,Const,singPlur,gn){
             $tr=$("<tr/>");
             if (j==3)$tr.addClass("last")
             const exp=`${Const}("${mot}").pe(${j})`
-            const citation=eval(eval(exp))
+            const citation=eval(eval(exp)).realize()
             $tr.append($makeCell(Const,mot,`.pe(${j})`))
             for (var k = 1; k < gn.length; k++) {
                 $tr.append($makeCell(Const,citation,`.pe(${j})`+gn[k]))

@@ -3,6 +3,7 @@ demos=(demos/99BottlesOfBeer/index.html demos/Data2Text/batiment.html demos/Data
         demos/Augmentation/Augmentation.html \
         demos/Bilinguo/index.html \
         demos/date/index.html demos/e2eChallenge/index.html \
+		demos/Eliza/index.html \
 		demos/Evaluation/index.html demos/Evenements/index.html \
 		demos/ExercicesDeStyle/index.html \ 
 		demos/ExercicesOrthographe/index.html \
